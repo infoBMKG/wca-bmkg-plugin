@@ -88,3 +88,4 @@ title="Grid Item"]Ini adalah paragraf yang panjang.[/bmkg_grid_item]
 - `v1.10`: 10 April 2026
 - `v1.11`: 28 September 2026
 - `v1.12`: 12 November 2026
+- `v1.13`: 30 Desember 2026

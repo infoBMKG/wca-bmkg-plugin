@@ -3,7 +3,7 @@
  * Plugin Name:       WP-BMKG Custom API
  * Plugin URI:        https://github.com/infoBMKG/wca-bmkg-plugin/
  * Description:       WordPress Custom REST API for BMKG Content
- * Version:           1.12
+ * Version:           1.13
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            Raksaka Indra
@@ -326,6 +326,7 @@ function wca_list_posts($param)
     $args = [
         "post_type" => "post",
         "post_status" => "publish",
+        "has_password" => false,
         "cat" => $cat_id,
         "posts_per_page" => $per_page,
         "offset" => $offset,
@@ -385,6 +386,7 @@ function wca_list_posts_tag($param)
     $args = [
         "post_type" => "post",
         "post_status" => "publish",
+        "has_password" => false,
         "tag_id" => $tag_id,
         "posts_per_page" => $per_page,
         "offset" => $offset,
@@ -448,6 +450,7 @@ function wca_posts($slug)
         "name" => $the_slug,
         "post_type" => "post",
         "post_status" => "publish",
+        "has_password" => false,
         "posts_per_page" => 1,
         "no_found_rows" => true,
     ];
@@ -486,6 +489,9 @@ function wca_posts($slug)
     } else {
         $data["featured_image"] = null;
     }
+    // Term IDs, so the website can tell which sections the post belongs to
+    $data["categories"] = wp_get_post_categories($post_id);
+    $data["tags"] = wp_get_post_tags($post_id, ["fields" => "ids"]);
     return new WP_REST_Response($data, 200);
 }
 
@@ -500,6 +506,7 @@ function wca_search_posts($param)
         "posts_per_page" => $posts_per_page,
         "post_type" => "post",
         "post_status" => "publish",
+        "has_password" => false,
         "cat" => $cat_id,
         "s" => $search_term,
         "offset" => $offset,
@@ -561,6 +568,7 @@ function wca_search_posts_tag($param)
         "posts_per_page" => $posts_per_page,
         "post_type" => "post",
         "post_status" => "publish",
+        "has_password" => false,
         "tag_id" => $tag_id,
         "s" => $search_term,
         "offset" => $offset,
@@ -624,6 +632,7 @@ function wca_pages($slug)
         "name" => $the_slug,
         "post_type" => "page",
         "post_status" => "publish",
+        "has_password" => false,
         "posts_per_page" => 1,
         "no_found_rows" => true,
     ];
